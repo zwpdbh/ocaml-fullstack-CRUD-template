@@ -1,0 +1,29 @@
+(lang dune 3.21)
+
+(name learn-ocaml)
+
+(generate_opam_files true)
+
+(source
+ (github zwpdbh/octopus-in-ocaml))
+
+(authors "Octopus Team")
+
+(maintainers "Octopus Team")
+
+(license MIT)
+
+(documentation https://url/to/documentation)
+
+(package
+ (name learn-ocaml)
+ (synopsis "Practice playground for mastering OCaml through Octopus concepts")
+ (description
+  "A collection of progressive exercises that teach OCaml by building the core abstractions used in Octopus: state machines, opaque IDs, task protocols, graph routing, and more.")
+ (depends
+  (ocaml (>= 5.0))
+  dune
+  (alcotest :with-test)
+  (yojson (>= 2.0))
+  (lwt (>= 5.6))
+  (ppx_deriving_yojson (>= 3.7))))

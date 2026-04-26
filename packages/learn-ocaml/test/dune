@@ -1,0 +1,11 @@
+(tests
+ (names
+  test_node_state
+  test_opaque_ids
+  test_task_protocol
+  test_workflow_graph
+  test_command_parser
+  test_telemetry_buffer)
+ (libraries learn_ocaml alcotest lwt lwt.unix yojson)
+ (deps
+  (glob_files ../src/*.mli)))

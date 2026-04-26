@@ -1,0 +1,18 @@
+(library
+ (name octopus_server)
+ (public_name octopus-server)
+ (modules)
+ (libraries
+  dream
+  octopus_core
+  dream-mcp
+  db
+  migrate
+  yojson
+  unix))
+
+(executable
+ (public_name octopus-server)
+ (name main)
+ (package octopus-server)
+ (libraries octopus_server))

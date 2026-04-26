@@ -1,0 +1,5 @@
+(library
+ (name octopus_dev)
+ (public_name octopus-dev)
+ (libraries unix)
+ (wrapped false))

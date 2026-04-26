@@ -1,0 +1,14 @@
+(test
+ (name test_protocol)
+ (package octopus-core)
+ (libraries octopus_core alcotest))
+
+(test
+ (name test_telemetry)
+ (package octopus-core)
+ (libraries octopus_core alcotest lwt lwt.unix))
+
+(test
+ (name test_workflow_graph)
+ (package octopus-core)
+ (libraries octopus_core alcotest))

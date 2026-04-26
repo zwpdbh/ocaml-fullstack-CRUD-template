@@ -1,0 +1,4 @@
+(library
+ (name dream_mcp)
+ (public_name dream-mcp)
+ (libraries dream lwt yojson jsonrpc unix))

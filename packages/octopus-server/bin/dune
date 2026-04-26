@@ -1,0 +1,5 @@
+(executable
+ (public_name octopus-migrate)
+ (name migrate_cli)
+ (package octopus-server)
+ (libraries octopus-server.migrate cmdliner lwt lwt.unix))

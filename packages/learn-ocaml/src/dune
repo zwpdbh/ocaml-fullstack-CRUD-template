@@ -1,0 +1,4 @@
+(library
+ (name learn_ocaml)
+ (public_name learn-ocaml)
+ (libraries yojson lwt lwt.unix))

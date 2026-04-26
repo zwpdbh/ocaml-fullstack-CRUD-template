@@ -1,0 +1,11 @@
+(library
+ (name db)
+ (public_name octopus-server.db)
+ (libraries
+  caqti
+  caqti-lwt
+  caqti-driver-postgresql
+  caqti-lwt.unix
+  octopus_core
+  yojson
+  lwt))

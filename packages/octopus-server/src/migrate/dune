@@ -1,0 +1,10 @@
+(library
+ (name migrate)
+ (public_name octopus-server.migrate)
+ (libraries
+  caqti
+  caqti-lwt
+  caqti-lwt.unix
+  caqti-driver-postgresql
+  lwt
+  lwt.unix))

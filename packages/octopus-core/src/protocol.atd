@@ -1,0 +1,234 @@
+(* Opaque ID types backed by string.
+   The <ocaml module="..."> annotation tells atdgen to use the
+   corresponding Id submodule for wrap/unwrap. *)
+
+type workflow_id = string wrap <ocaml module="Id.Workflow">
+type node_id = string wrap <ocaml module="Id.Node">
+type message_id = string wrap <ocaml module="Id.Message">
+type user_id = string wrap <ocaml module="Id.User">
+type token_id = string wrap <ocaml module="Id.Token">
+type skill_id = string wrap <ocaml module="Id.Skill">
+type task_id = string wrap <ocaml module="Id.Task">
+type conversation_id = string wrap <ocaml module="Id.Conversation">
+
+(* -------------------------------------------------------------------------- *)
+(* Enums                                                                      *)
+(* -------------------------------------------------------------------------- *)
+
+type workflow_status = [
+  | Active
+  | Archived
+  | Draft
+]
+
+type node_type = [
+  | System
+  | User
+  | Agent
+  | Llm
+]
+
+type task_status = [
+  | Backlog
+  | InProgress
+  | Done
+  | Cancelled
+]
+
+type token_status = [
+  | Pending
+  | ActiveConsumed
+  | Revoked
+  | Expired
+]
+
+type delivery_status = [
+  | Pending
+  | Sent
+  | Received
+  | Read
+  | Failed
+]
+
+(* -------------------------------------------------------------------------- *)
+(* Simple records                                                             *)
+(* -------------------------------------------------------------------------- *)
+
+type position = {
+  x : float;
+  y : float;
+}
+
+type message_receipt = {
+  message_id : message_id;
+  node_id : node_id;
+  status : delivery_status;
+  updated_at : string;
+}
+
+(* -------------------------------------------------------------------------- *)
+(* Core domain records                                                        *)
+(* -------------------------------------------------------------------------- *)
+
+type message = {
+  id : message_id;
+  workflow_id : workflow_id;
+  node_id : node_id;
+  source_node_id : node_id;
+  content : string;
+  parent_message_id : message_id option;
+  conversation_id : conversation_id option;
+  client_ref : string option;
+  inserted_at : string;
+}
+
+type workflow = {
+  id : workflow_id;
+  name : string;
+  description : string option;
+  status : workflow_status;
+  settings : string option;  (* JSON blob for extensible workflow settings *)
+}
+
+type node = {
+  id : node_id;
+  workflow_id : workflow_id;
+  node_type <json name="type"> : node_type;
+  position : position;
+  data : string option;  (* JSON blob for node-specific properties *)
+  skill_id : skill_id option;
+}
+
+type edge = {
+  id : string;
+  workflow_id : workflow_id;
+  source : node_id;
+  target : node_id;
+  label : string option;
+  animated : bool;
+  source_handle : string option;
+  target_handle : string option;
+}
+
+type task = {
+  id : task_id;
+  title : string;
+  status : task_status;
+  workflow_id : workflow_id;
+  assignee : node_id option;
+  triggered_by : message_id option;
+  inserted_at : string;
+}
+
+type skill = {
+  id : skill_id;
+  name : string;
+  content : string;
+  color : string option;
+}
+
+type agent_token = {
+  id : token_id;
+  workflow_id : workflow_id;
+  node_id : node_id;
+  token : string;
+  status : token_status;
+  expires_at : string option;
+}
+
+type user = {
+  id : user_id;
+  email : string;
+  name : string option;
+  avatar_url : string option;
+}
+
+(* -------------------------------------------------------------------------- *)
+(* Agent configuration pushed server -> client                                *)
+(* -------------------------------------------------------------------------- *)
+
+type agent_config = {
+  node_id : node_id;
+  workflow_id : workflow_id;
+  system_prompt : string option;
+  skills : skill list;
+  topology : node list;
+}
+
+type llm_tool = [
+  | Kimi
+  | Claude
+]
+
+type llm_config = {
+  tool : llm_tool;
+  model : string option;
+}
+
+(* -------------------------------------------------------------------------- *)
+(* WebSocket events: client -> server                                         *)
+(* -------------------------------------------------------------------------- *)
+
+type client_event = [
+  | Ping
+  | Broadcast of message
+  | Message of message
+  | Action of action_request
+  | AgentTyping of node_typing
+  | DeliveryReceived of delivery_ack
+]
+
+type action_request = {
+  action : string;
+  params : string;  (* JSON blob for action parameters *)
+  request_id : string;
+}
+
+type node_typing = {
+  node_id : node_id;
+  workflow_id : workflow_id;
+}
+
+type delivery_ack = {
+  message_id : message_id;
+  node_id : node_id;
+}
+
+(* -------------------------------------------------------------------------- *)
+(* WebSocket events: server -> client                                         *)
+(* -------------------------------------------------------------------------- *)
+
+type server_event = [
+  | Pong
+  | Message of message
+  | HistoryReplay of message list
+  | AgentConfig of agent_config
+  | AttachLlm of llm_config
+  | ForceDisconnect of disconnect_reason
+  | ActionResult of action_response
+]
+
+type disconnect_reason = [
+  | TokenExpired
+  | TokenRevoked
+  | AdminKick
+]
+
+type action_response = {
+  request_id : string;
+  success : bool;
+  result : string option;  (* JSON blob on success *)
+  error : string option;
+}
+
+(* -------------------------------------------------------------------------- *)
+(* Connection helpers                                                         *)
+(* -------------------------------------------------------------------------- *)
+
+type connection_info = {
+  url : string;
+  workflow_id : workflow_id;
+  node_id : node_id;
+  token : string;
+  agent_name : string option;
+}

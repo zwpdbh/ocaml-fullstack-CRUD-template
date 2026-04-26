@@ -1,0 +1,9 @@
+(test
+ (name test_migrate)
+ (package octopus-server)
+ (libraries octopus_core octopus-server alcotest lwt lwt.unix))
+
+(test
+ (name test_workflow_repo)
+ (package octopus-server)
+ (libraries octopus_core octopus-server alcotest lwt lwt.unix))

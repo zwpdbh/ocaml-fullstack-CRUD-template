@@ -1,0 +1,9 @@
+(lang dune 3.21)
+
+;; This workspace file defines the build context for the entire Octopus project.
+;; All packages under packages/ are automatically discovered.
+
+(context default)
+
+;; Optional: enable instrumentation for coverage reports
+;; (context (default (bisect_enabled)))

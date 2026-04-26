@@ -1,0 +1,19 @@
+{
+  "name": "octopus",
+  "private": true,
+  "scripts": {
+    "build:web": "dune build @melange",
+    "watch:web": "dune build @melange --watch",
+    "serve:web": "vite serve --open",
+    "bundle:web": "npm run build:web && vite build",
+    "clean:web": "dune clean"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "vite": "^5.0.11"
+  }
+}

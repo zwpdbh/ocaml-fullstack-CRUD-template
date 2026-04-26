@@ -1,0 +1,4 @@
+(test
+ (name test_dream_mcp)
+ (package dream-mcp)
+ (libraries dream_mcp alcotest lwt.unix yojson))

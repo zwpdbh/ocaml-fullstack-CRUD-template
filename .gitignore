@@ -1,0 +1,47 @@
+# Dune build artifacts
+_build/
+*.install
+
+# Local opam switch
+_opam/
+
+# Generated OPAM files (kept in repo for lock files, but generated from dune-project)
+# We commit the .opam files so opam can install without dune,
+# but we DO ignore generated .opam.locked files unless explicitly committed.
+# *.opam.locked
+
+# OCaml tooling
+.merlin
+*.merlin
+*.coverage
+coverage/
+
+# Editor / OS
+.DS_Store
+.vscode/settings.json.local
+*.swp
+*.swo
+*~
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+
+# Database data (if running postgres locally instead of docker)
+postgres-data/
+
+# Node modules
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Vite build output
+dist/
+
+# Melange output (often symlinked or copied)
+output/
+
+# Temporary files
+tmp/
